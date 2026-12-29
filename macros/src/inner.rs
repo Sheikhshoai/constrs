@@ -4,6 +4,19 @@ use proc_macro::TokenStream;
 use quote::{ToTokens, format_ident, quote};
 use syn::parse::ParseStream;
 
+pub(crate) fn define_valid_range_type(input: TokenStream) -> TokenStream {
+    let parser = |input: ParseStream| -> Result<_, syn::Error> {
+    let attrs = input.call(syn::Attribute::parse_outer)?;
+        let vis =
+            input.parse::syn::Visibility()?;
+            input.parse::syn::Token![enum]()?;
+            let ident =input.parse::syn::Ident()?;
+    }
+    input as syn::ExprEnum
+}
+
+
+
 pub(crate) fn i(input: TokenStream) -> TokenStream {
     let parser = |input: ParseStream| -> Result<_, syn::Error> {
         let attrs = input.call(syn::Attribute::parse_outer)?;
