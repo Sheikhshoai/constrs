@@ -4,8 +4,6 @@ use proc_macro::TokenStream;
 use quote::{ToTokens, format_ident, quote};
 use syn::parse::ParseStream;
 
-
-
 pub(crate) fn define_valid_items_type(input: TokenStream) -> TokenStream {
     let parser = |input: ParseStream| -> Result<_, syn::Error> {
     let attrs = input.call(syn::Attribute::parse_outer)?;
@@ -14,12 +12,9 @@ pub(crate) fn define_valid_items_type(input: TokenStream) -> TokenStream {
     let content;
     syn::braced!(content in input);
 
-
     }
     input as syn::ExprEnum
 }
-
-
 
 pub(crate) fn i(input: TokenStream) -> TokenStream {
     let parser = |input: ParseStream| -> Result<_, syn::Error> {
